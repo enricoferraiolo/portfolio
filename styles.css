@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enrico Ferraiolo — Portfolio
+   Enrico Ferraiolo - Portfolio
    Editorial typographic layout. White, ink, and a single navy accent.
    System font stack only: no downloaded fonts, icons, or third-party assets.
    ========================================================================== */
@@ -108,6 +108,15 @@ strong {
   outline-offset: 4px;
 }
 
+:focus {
+  scroll-margin-block: 6rem 1.5rem;
+}
+
+#main:focus,
+section:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: calc(var(--max-content) + var(--gutter) * 2);
@@ -128,7 +137,7 @@ strong {
 }
 
 .sep {
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .arrow {
@@ -312,6 +321,7 @@ strong {
   align-items: center;
   gap: 0.15rem;
   padding: 0.95rem 1.45rem;
+  border: 1px solid transparent;
   background: var(--ink);
   color: #ffffff;
   font-size: 0.95rem;
@@ -343,20 +353,25 @@ strong {
 }
 
 .hero-links a {
-  color: var(--body);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  display: inline-block;
+  padding-block: 0.18rem;
+  margin-block: -0.18rem;
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(30, 58, 138, 0.55);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s ease;
 }
 
 .hero-links a:hover {
-  color: var(--navy);
-  border-bottom-color: var(--navy);
+  text-decoration-color: var(--navy);
 }
 
 .hero-links .arrow {
   margin-left: 0.25em;
-  color: var(--navy);
+  color: currentColor;
   font-size: 0.9em;
 }
 
@@ -540,17 +555,19 @@ strong {
 .text-link {
   display: inline-flex;
   align-items: baseline;
+  padding-block: 0.12rem;
+  margin-block: -0.12rem;
   color: var(--navy);
   font-weight: 600;
   line-height: 1.4;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(30, 58, 138, 0.4);
-  text-underline-offset: 0.3em;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.28em;
 }
 
 .text-link:hover {
-  text-decoration-color: var(--navy);
+  text-decoration-thickness: 2px;
 }
 
 .project-more-row {
@@ -569,30 +586,27 @@ strong {
 /* ---------- Technical Skills ---------- */
 
 .skills {
-  width: 100%;
-  border-collapse: collapse;
   border-top: 1px solid var(--line-strong);
 }
 
-.skills th,
-.skills td {
+.skill-row {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
   padding-block: clamp(1.1rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
 }
 
-.skills th {
-  width: 30%;
+.skills dt {
   padding-right: clamp(1.25rem, 4vw, 4rem);
   color: var(--ink);
   font-size: clamp(0.98rem, 1.4vw, 1.1rem);
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.45;
+  line-height: 1.65;
 }
 
-.skills td {
+.skills dd {
+  margin: 0;
   color: var(--body);
   font-size: clamp(0.95rem, 1.3vw, 1.02rem);
   line-height: 1.65;
@@ -646,6 +660,19 @@ strong {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+.contact-text a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2em;
+}
+
+.contact-text a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .contact-email {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -660,13 +687,12 @@ strong {
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: currentColor;
   text-underline-offset: 0.14em;
-  transition: text-decoration-color 0.15s ease;
 }
 
 .contact-email a:hover {
-  text-decoration-color: var(--navy);
+  text-decoration-thickness: 2px;
 }
 
 .contact-links {
@@ -685,13 +711,11 @@ strong {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  border-bottom: 1px solid var(--navy);
 }
 
 .contact-links a:hover {
   color: var(--navy);
-  border-bottom-color: var(--navy);
 }
 
 .contact-links .arrow {
@@ -722,15 +746,18 @@ strong {
 .footer-top {
   display: inline-flex;
   align-items: baseline;
+  padding-block: 0.2rem;
+  margin-block: -0.2rem;
   color: var(--ink);
   font-weight: 500;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.25em;
 }
 
 .footer-top:hover {
   color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .footer-top .arrow {
@@ -872,22 +899,46 @@ strong {
     font-size: clamp(3rem, 17vw, 4rem);
   }
 
-  .skills th,
-  .skills td {
-    display: block;
-    width: auto;
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.3rem;
+  }
+
+  .skills dt {
     padding-right: 0;
-    border-bottom: 0;
+  }
+}
+
+/* ---------- Increased contrast preference ---------- */
+
+@media (prefers-contrast: more) {
+  :root {
+    --body: #1f2937;
+    --muted: #4b5563;
+    --line: #9ca3af;
+    --line-strong: #6b7280;
+  }
+}
+
+/* ---------- Forced colors (Windows High Contrast) ---------- */
+
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
   }
 
-  .skills th {
-    padding-bottom: 0.25rem;
+  .nav-link[aria-current="location"]::after,
+  .entry-points li::before {
+    background: Highlight;
   }
 
-  .skills td {
-    padding-top: 0;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--line);
+  .contact-links a {
+    border-bottom-color: CanvasText;
+  }
+
+  .hero-links a,
+  .footer-top {
+    text-decoration-color: currentColor;
   }
 }
 

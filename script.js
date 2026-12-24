@@ -30,8 +30,18 @@
       setMenu(toggle.getAttribute('aria-expanded') !== 'true');
     });
 
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
+    Array.from(nav.querySelectorAll('a')).forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenu(false);
+
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            target.focus({ preventScroll: true });
+          }
+        }
+      });
     });
 
     document.addEventListener('keydown', (event) => {
@@ -42,6 +52,13 @@
     });
 
     document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener('focusin', (event) => {
       if (toggle.getAttribute('aria-expanded') !== 'true') return;
       if (!nav.contains(event.target) && !toggle.contains(event.target)) {
         setMenu(false);
