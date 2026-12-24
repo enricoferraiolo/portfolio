@@ -1115,6 +1115,91 @@ section:focus {
   }
 }
 
+/* ---------- Short viewports: keep the hero above the fold ---------- */
+
+@media (max-height: 640px) and (min-width: 321px) {
+  .hero {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-role {
+    margin-bottom: 1rem;
+  }
+
+  .hero-summary {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-height: 580px) {
+  .hero {
+    padding-block: 1.75rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 8vw, 4.25rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .hero-role {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+  }
+
+  .hero-summary {
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-links {
+    margin-top: 1.5rem;
+    padding-top: 0.9rem;
+  }
+
+  .button {
+    padding: 0.8rem 1.25rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .hero {
+    padding-block: 0.75rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-role {
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  }
+
+  .hero-summary {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-links {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .button {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-visual {
+    max-width: 14rem;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
