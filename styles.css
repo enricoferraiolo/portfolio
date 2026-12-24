@@ -1,10 +1,13 @@
 /* ==========================================================================
    Enrico Ferraiolo - Portfolio
-   Editorial typographic layout. White, ink, and a single navy accent.
-   System font stack only: no downloaded fonts, icons, or third-party assets.
+   Editorial typographic layout. Light and dark themes share one navy accent
+   (adjusted for contrast in dark mode). System font stack only: no downloaded
+   fonts, icons, or third-party assets.
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   --bg: #ffffff;
   --ink: #111827;
   --body: #374151;
@@ -12,6 +15,13 @@
   --line: #e5e7eb;
   --line-strong: #cbd5e1;
   --navy: #1e3a8a;
+  --link-underline: rgba(30, 58, 138, 0.55);
+  --button-bg: #111827;
+  --button-fg: #ffffff;
+  --button-hover-bg: #1e3a8a;
+  --button-hover-fg: #ffffff;
+  --highlight-bg: #1e3a8a;
+  --highlight-fg: #ffffff;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -20,6 +30,52 @@
   --header-height: 4.5rem;
   --col-gap: clamp(1.5rem, 3vw, 2.5rem);
   --section-space: clamp(4rem, 8vw, 7.5rem);
+}
+
+/* ---------- Dark theme ---------- */
+
+/* Follows the operating system unless the visitor has picked a theme. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0b1020;
+    --ink: #f4f6fb;
+    --body: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #1f2a3d;
+    --line-strong: #334155;
+    --navy: #9db8ff;
+    --link-underline: rgba(157, 184, 255, 0.6);
+    --button-bg: #f4f6fb;
+    --button-fg: #0b1020;
+    --button-hover-bg: #9db8ff;
+    --button-hover-fg: #0b1020;
+    --highlight-bg: #9db8ff;
+    --highlight-fg: #0b1020;
+  }
+}
+
+/* Explicit dark selection (saved by the theme toggle). */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1020;
+  --ink: #f4f6fb;
+  --body: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #1f2a3d;
+  --line-strong: #334155;
+  --navy: #9db8ff;
+  --link-underline: rgba(157, 184, 255, 0.6);
+  --button-bg: #f4f6fb;
+  --button-fg: #0b1020;
+  --button-hover-bg: #9db8ff;
+  --button-hover-fg: #0b1020;
+  --highlight-bg: #9db8ff;
+  --highlight-fg: #0b1020;
 }
 
 /* ---------- Reset & base ---------- */
@@ -99,8 +155,8 @@ strong {
 }
 
 ::selection {
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--highlight-bg);
+  color: var(--highlight-fg);
 }
 
 :focus-visible {
@@ -155,8 +211,8 @@ section:focus {
   left: 0.75rem;
   z-index: 100;
   padding: 0.7rem 1rem;
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--highlight-bg);
+  color: var(--highlight-fg);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -244,6 +300,64 @@ section:focus {
   border-left: 1px solid var(--line-strong);
 }
 
+.nav-theme {
+  display: none;
+  align-items: center;
+}
+
+.js .nav-theme {
+  display: flex;
+}
+
+.theme-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--body);
+}
+
+.js .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle:hover {
+  color: var(--navy);
+}
+
+.theme-toggle svg {
+  display: block;
+}
+
+/* Moon icon in light mode (click to go dark), sun icon in dark mode. */
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+}
+
 .nav-link--cv {
   color: var(--navy);
   font-weight: 600;
@@ -322,17 +436,18 @@ section:focus {
   gap: 0.15rem;
   padding: 0.95rem 1.45rem;
   border: 1px solid transparent;
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--button-bg);
+  color: var(--button-fg);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .button:hover {
-  background: var(--navy);
+  background: var(--button-hover-bg);
+  color: var(--button-hover-fg);
 }
 
 .button .arrow {
@@ -360,7 +475,7 @@ section:focus {
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(30, 58, 138, 0.55);
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 0.15s ease;
 }
@@ -825,6 +940,27 @@ section:focus {
     font-size: 1.05rem;
   }
 
+  .js .nav-theme .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .js .nav-theme .theme-toggle::before {
+    content: "Switch theme";
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--body);
+  }
+
+  .js .nav-theme .theme-toggle:hover::before {
+    color: var(--ink);
+  }
+
   .js .nav-cv .nav-link {
     border-bottom: 0;
   }
@@ -912,11 +1048,48 @@ section:focus {
 /* ---------- Increased contrast preference ---------- */
 
 @media (prefers-contrast: more) {
-  :root {
+  :root,
+  :root[data-theme="light"] {
     --body: #1f2937;
     --muted: #4b5563;
     --line: #9ca3af;
     --line-strong: #6b7280;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #05070d;
+    --ink: #ffffff;
+    --body: #f3f4f6;
+    --muted: #cbd5e1;
+    --line: #64748b;
+    --line-strong: #94a3b8;
+    --navy: #b8ccff;
+    --link-underline: rgba(184, 204, 255, 0.75);
+    --button-bg: #ffffff;
+    --button-fg: #05070d;
+    --button-hover-bg: #b8ccff;
+    --button-hover-fg: #05070d;
+    --highlight-bg: #b8ccff;
+    --highlight-fg: #05070d;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070d;
+    --ink: #ffffff;
+    --body: #f3f4f6;
+    --muted: #cbd5e1;
+    --line: #64748b;
+    --line-strong: #94a3b8;
+    --navy: #b8ccff;
+    --link-underline: rgba(184, 204, 255, 0.75);
+    --button-bg: #ffffff;
+    --button-fg: #05070d;
+    --button-hover-bg: #b8ccff;
+    --button-hover-fg: #05070d;
+    --highlight-bg: #b8ccff;
+    --highlight-fg: #05070d;
   }
 }
 
@@ -961,6 +1134,26 @@ section:focus {
 /* ---------- Print ---------- */
 
 @media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --ink: #111827;
+    --body: #374151;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --line-strong: #cbd5e1;
+    --navy: #1e3a8a;
+    --link-underline: rgba(30, 58, 138, 0.55);
+    --button-bg: #111827;
+    --button-fg: #ffffff;
+    --button-hover-bg: #1e3a8a;
+    --button-hover-fg: #ffffff;
+    --highlight-bg: #1e3a8a;
+    --highlight-fg: #ffffff;
+  }
+
   .site-header,
   .skip-link,
   .nav-toggle {

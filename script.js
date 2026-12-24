@@ -10,6 +10,76 @@
     year.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- Theme (light / dark) ---------- */
+  const root = document.documentElement;
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const THEME_KEY = 'portfolio-theme';
+  const themeColors = { light: '#ffffff', dark: '#0b1020' };
+
+  const getTheme = () => {
+    if (root.dataset.theme === 'light' || root.dataset.theme === 'dark') {
+      return root.dataset.theme;
+    }
+    return darkQuery && darkQuery.matches ? 'dark' : 'light';
+  };
+
+  const syncThemeUI = (theme) => {
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', themeColors[theme]);
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  };
+
+  const setTheme = (theme, persist) => {
+    root.dataset.theme = theme;
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (error) {
+        /* Storage unavailable (e.g. private browsing): keep the in-memory choice. */
+      }
+    }
+    syncThemeUI(theme);
+  };
+
+  if (themeToggle) {
+    syncThemeUI(getTheme());
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+
+    if (darkQuery) {
+      const onSystemThemeChange = (event) => {
+        if (root.dataset.theme === 'light' || root.dataset.theme === 'dark') return;
+        syncThemeUI(event.matches ? 'dark' : 'light');
+      };
+
+      if (typeof darkQuery.addEventListener === 'function') {
+        darkQuery.addEventListener('change', onSystemThemeChange);
+      } else if (typeof darkQuery.addListener === 'function') {
+        darkQuery.addListener(onSystemThemeChange);
+      }
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== THEME_KEY) return;
+      if (event.newValue === 'light' || event.newValue === 'dark') {
+        root.dataset.theme = event.newValue;
+        syncThemeUI(event.newValue);
+      } else {
+        root.removeAttribute('data-theme');
+        syncThemeUI(getTheme());
+      }
+    });
+  } else {
+    syncThemeUI(getTheme());
+  }
+
   /* ---------- Mobile navigation ---------- */
   const setMenu = (open) => {
     if (!toggle || !nav) return;
