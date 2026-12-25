@@ -388,9 +388,18 @@ section:focus {
 }
 
 /* ---------- Hero ---------- */
+/* Vertical sizes respond to both viewport width and height (the smaller of
+   the two) so the hero compresses smoothly instead of jumping between
+   breakpoints. The svh variants are fallbacks for mobile dynamic toolbars.
+   The section fills at least the whole first screen: 100vh minus the sticky
+   header (4.5rem) and its 1px bottom border. */
 
 .hero {
-  padding-block: clamp(3.25rem, 7vw, 6.5rem) clamp(4rem, 8vw, 7rem);
+  min-height: calc(100vh - var(--header-height) - 1px);
+  min-height: calc(100svh - var(--header-height) - 1px);
+  display: grid;
+  padding-block: clamp(1.75rem, min(7vw, 8vh), 6.5rem) clamp(2rem, min(8vw, 10vh), 7rem);
+  padding-block: clamp(1.75rem, min(7vw, 8svh), 6.5rem) clamp(2rem, min(8vw, 10svh), 7rem);
 }
 
 .hero-grid {
@@ -405,8 +414,10 @@ section:focus {
 }
 
 .hero h1 {
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-  font-size: clamp(3.3rem, 9vw, 7.75rem);
+  margin-bottom: clamp(0.75rem, min(3vw, 3.5vh), 2.25rem);
+  margin-bottom: clamp(0.75rem, min(3vw, 3.5svh), 2.25rem);
+  font-size: clamp(2.5rem, min(9vw, 12vh), 7.75rem);
+  font-size: clamp(2.5rem, min(9vw, 12svh), 7.75rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
@@ -416,9 +427,11 @@ section:focus {
 }
 
 .hero-role {
-  margin-bottom: 1.4rem;
+  margin-bottom: clamp(0.5rem, min(1.6vw, 2vh), 1.4rem);
+  margin-bottom: clamp(0.5rem, min(1.6vw, 2svh), 1.4rem);
   color: var(--ink);
-  font-size: clamp(1.12rem, 1.9vw, 1.45rem);
+  font-size: clamp(0.95rem, min(1.9vw, 2.2vh), 1.45rem);
+  font-size: clamp(0.95rem, min(1.9vw, 2.2svh), 1.45rem);
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -426,15 +439,18 @@ section:focus {
 
 .hero-summary {
   max-width: 38rem;
-  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
-  font-size: clamp(1.02rem, 1.3vw, 1.12rem);
+  margin-bottom: clamp(0.9rem, min(3.5vw, 3.5vh), 2.75rem);
+  margin-bottom: clamp(0.9rem, min(3.5vw, 3.5svh), 2.75rem);
+  font-size: clamp(0.95rem, min(1.3vw, 1.9vh), 1.12rem);
+  font-size: clamp(0.95rem, min(1.3vw, 1.9svh), 1.12rem);
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.95rem 1.45rem;
+  padding: clamp(0.55rem, 1.6vh, 0.95rem) 1.45rem;
+  padding: clamp(0.55rem, 1.6svh, 0.95rem) 1.45rem;
   border: 1px solid transparent;
   background: var(--button-bg);
   color: var(--button-fg);
@@ -1032,7 +1048,8 @@ section:focus {
 
 @media (max-width: 420px) {
   .hero h1 {
-    font-size: clamp(3rem, 17vw, 4rem);
+    font-size: clamp(3rem, min(17vw, 12vh), 4rem);
+    font-size: clamp(3rem, min(17vw, 12svh), 4rem);
   }
 
   .skill-row {
@@ -1115,84 +1132,46 @@ section:focus {
   }
 }
 
-/* ---------- Short viewports: keep the hero above the fold ---------- */
+/* ---------- Short landscape screens: widen the text column and compact ---------- */
 
-@media (max-height: 640px) and (min-width: 321px) {
+@media (orientation: landscape) and (max-height: 520px) {
   .hero {
-    padding-block: 2rem 2.5rem;
+    padding-block: clamp(1rem, 6vh, 3rem) clamp(0.75rem, 5vh, 2rem);
+  }
+
+  .hero-copy {
+    padding-top: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 2fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
   }
 
   .hero h1 {
-    margin-bottom: 1.25rem;
+    margin-bottom: clamp(0.6rem, 2.5vh, 1.5rem);
+    font-size: clamp(2.5rem, min(9vw, 11vh), 4.5rem);
   }
 
   .hero-role {
-    margin-bottom: 1rem;
-  }
-
-  .hero-summary {
-    margin-bottom: 1.5rem;
-  }
-}
-
-@media (max-height: 580px) {
-  .hero {
-    padding-block: 1.75rem 2rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.75rem, 8vw, 4.25rem);
-    margin-bottom: 1.1rem;
-  }
-
-  .hero-role {
-    margin-bottom: 0.9rem;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-  }
-
-  .hero-summary {
-    margin-bottom: 1.4rem;
-  }
-
-  .hero-links {
-    margin-top: 1.5rem;
-    padding-top: 0.9rem;
-  }
-
-  .button {
-    padding: 0.8rem 1.25rem;
-  }
-}
-
-@media (max-height: 480px) {
-  .hero {
-    padding-block: 0.75rem 1rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    margin-bottom: 0.6rem;
-  }
-
-  .hero-role {
-    margin-bottom: 0.5rem;
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    margin-bottom: clamp(0.4rem, 1.6vh, 1rem);
+    font-size: clamp(0.95rem, min(1.9vw, 2vh), 1.25rem);
   }
 
   .hero-summary {
     font-size: 0.95rem;
-    line-height: 1.35;
-    margin-bottom: 0.6rem;
+    line-height: 1.4;
+    margin-bottom: clamp(0.7rem, 2.5vh, 1.5rem);
   }
 
+  /* The same email, profiles and location are in the Contact section and
+     footer; dropping the row here keeps the hero exactly one screen tall. */
   .hero-links {
-    margin-top: 1rem;
-    padding-top: 0.75rem;
+    display: none;
   }
 
   .button {
-    padding: 0.55rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.55rem 1.2rem;
   }
 
   .hero-visual {
